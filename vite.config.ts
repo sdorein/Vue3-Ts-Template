@@ -10,12 +10,61 @@ import Components from 'unplugin-vue-components/vite';
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers';
 import { visualizer } from 'rollup-plugin-visualizer'; // 可视化分析打包体积
 import viteCompression from 'vite-plugin-compression';
+import viteImagemin from 'vite-plugin-imagemin';
+
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     vue(),
     UnoCSS(),
+     viteImagemin({
+       disable: process.env.NODE_ENV !== 'production',
+      // 启用详细日志
+      verbose: true,
+      
+      // 配置不同的图片格式优化器
+      gifsicle: {
+        optimizationLevel: 7,  // 优化级别 1-7
+        interlaced: false,     // 交错 GIF
+      },
+      optipng: {
+        optimizationLevel: 7,  // 优化级别 0-7
+      },
+      mozjpeg: {
+        quality: 80,           // JPEG 质量 0-100
+        progressive: true,     // 渐进式 JPEG
+      },
+      pngquant: {
+        quality: [0.8, 0.9],   // 质量范围
+        speed: 4,              // 速度 1-11，速度越快质量越低
+      },
+      svgo: {
+        plugins: [
+          {
+            name: 'removeViewBox',
+          },
+          {
+            name: 'removeEmptyAttrs',
+            active: false,     // 不禁用空属性移除
+          },
+          {
+            name: 'removeUselessStrokeAndFill',
+            active: false,     // 不禁用无用描边和填充
+          },
+        ],
+      },
+      // WebP 配置 - 自动转换 JPG/PNG 为 WebP
+      webp: {
+        quality: 80,           // 质量 0-100
+        lossless: false,       // 无损压缩
+        // effort: 6,             // 压缩努力程度 0-6
+        alphaQuality: 100,     // 透明度质量
+        method: 6,             // 压缩方法 0-6
+        autoFilter: true,      // 自动过滤
+        sharpness: 0,          // 锐度
+      },
+    }),
     Pages({
       dirs: 'src/views', // 指定 views 目录
       extensions: ['vue'], // 只处理 .vue 文件

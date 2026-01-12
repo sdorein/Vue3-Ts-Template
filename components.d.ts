@@ -8,11 +8,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    Child: typeof import('./src/components/child.vue')['default']
-    Child2: typeof import('./src/components/child2.vue')['default']
-    Child3: typeof import('./src/components/child3.vue')['default']
     ElButton: typeof import('element-plus/es')['ElButton']
-    ElInput: typeof import('element-plus/es')['ElInput']
     MessageBox: typeof import('./src/components/MessageBox.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']

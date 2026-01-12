@@ -6,6 +6,12 @@
       "@/*": ["src/*"],
       "@monorepo/fycloud-ui": ["../../packages/components/fycloud-ui/src/index.ts"]
     },
+    "typeRoots": [
+      "./node_modules/@types",
+      "./src/types", // 或 "./types"
+      "./node_modules/vite-plugin-webp/types" // 如果插件有类型声明
+    ], 
+    "skipLibCheck": true, // 临时解决类型冲突
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
 
     /* Linting */
@@ -16,5 +22,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue","src/**/*.d.ts","global.d.ts","src/types/**/*.d.ts","types/**/*.d.ts","*.d.ts", "src/scripts/generate-webp.js"]
 }

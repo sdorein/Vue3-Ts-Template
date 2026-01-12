@@ -4,7 +4,11 @@
     "target": "ES2023",
     "lib": ["ES2023"],
     "module": "ESNext",
-    "skipLibCheck": true,
+    "skipLibCheck": true, 
+    "typeRoots": [
+      "./node_modules/@types",
+      "./types" // 确保这一行存在
+    ],
 
     /* Bundler mode */
     "moduleResolution": "bundler",
